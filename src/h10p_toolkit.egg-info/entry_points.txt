@@ -1,0 +1,5 @@
+[console_scripts]
+h10p-enable-nmea = h10p_toolkit.cli.enable_nmea:main
+h10p-probe = h10p_toolkit.cli.serial_probe:main
+h10p-query-version = h10p_toolkit.cli.query_version:main
+h10p-station = h10p_toolkit.cli.station:main

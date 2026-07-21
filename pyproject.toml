@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "h10p-toolkit"
+version = "1.0.0"
+description = "DataGNSS H10P GNSS 接收机配置工具集"
+requires-python = ">=3.8"
+readme = "README.md"
+license = {text = "MIT"}
+dependencies = ["pyserial"]
+
+[project.scripts]
+h10p-probe = "h10p_toolkit.cli.serial_probe:main"
+h10p-enable-nmea = "h10p_toolkit.cli.enable_nmea:main"
+h10p-query-version = "h10p_toolkit.cli.query_version:main"
+h10p-station = "h10p_toolkit.cli.station:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

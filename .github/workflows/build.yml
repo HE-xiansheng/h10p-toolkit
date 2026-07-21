@@ -1,0 +1,34 @@
+name: Build Windows exe
+
+on:
+  workflow_dispatch:          # 手动触发：GitHub 页面点按钮
+  push:
+    tags: ["v*"]               # 推送 v1.0, v1.1 等 tag 时自动构建
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install pyinstaller .
+          pip install pyserial
+
+      - name: Build exe
+        run: |
+          pyinstaller --onefile --name h10p-station src/h10p_toolkit/cli/station.py
+          pyinstaller --onefile --name h10p-probe src/h10p_toolkit/cli/serial_probe.py
+          pyinstaller --onefile --name h10p-enable-nmea src/h10p_toolkit/cli/enable_nmea.py
+          pyinstaller --onefile --name h10p-query-version src/h10p_toolkit/cli/query_version.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h10p-toolkit-windows
+          path: dist/*.exe
