@@ -25,6 +25,9 @@ h10p-probe /dev/ttyACM0 --scan
 # 刷写 NMEA 输出
 h10p-enable-nmea /dev/ttyACM0 --baud 230400
 
+# 刷写 NMEA 输出并关闭 GST
+h10p-enable-nmea /dev/ttyACM0 --baud 230400 --disable-gst
+
 # 版本查询
 h10p-query-version /dev/ttyACM0
 
@@ -40,6 +43,8 @@ python -m h10p_toolkit.cli.enable_nmea /dev/ttyACM0
 python -m h10p_toolkit.cli.query_version /dev/ttyACM0
 python -m h10p_toolkit.cli.station --port 8765
 ```
+
+Web 上位机默认勾选“关闭 NMEA GST 输出”。如果需要 GST 输出，可取消该选项后再刷写。
 
 ## 支持的接收机
 

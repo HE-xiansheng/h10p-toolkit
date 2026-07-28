@@ -27,6 +27,11 @@ COMMANDS = [
     ("disable RTCM 1005", "F1 D9 06 01 04 00 F8 05 00 FF 07 3D"),
 ]
 
+DISABLE_NMEA_GST = (
+    "disable NMEA GST",
+    "F1 D9 06 01 03 00 F0 07 00 01 1D",
+)
+
 SAVE_CONFIG = ("save config", "F1 D9 06 09 08 00 00 00 00 00 2F 00 00 00 46 B7")
 
 # F1 D9 版本查询命令

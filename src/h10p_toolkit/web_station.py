@@ -288,6 +288,7 @@ INDEX_HTML = r"""<!doctype html>
             <label><input id="save" type="checkbox" checked> 保存到接收机配置</label>
             <label><input id="disable-rtcm" type="checkbox" checked> 关闭常见 RTCM 输出</label>
             <label><input id="disable-ubx" type="checkbox" checked> 关闭 UBX NAV-PVT 输出</label>
+            <label><input id="disable-gst" type="checkbox" checked> 关闭 NMEA GST 输出</label>
           </div>
           <button id="flash" class="primary">刷写 NMEA 输出</button>
           <div class="button-row">
@@ -336,7 +337,8 @@ INDEX_HTML = r"""<!doctype html>
         seconds: Number($("seconds").value),
         save: $("save").checked,
         disable_rtcm: $("disable-rtcm").checked,
-        disable_ubx: $("disable-ubx").checked
+        disable_ubx: $("disable-ubx").checked,
+        disable_gst: $("disable-gst").checked
       };
     }
 
@@ -532,6 +534,7 @@ def request_options(data):
         "save": bool(data.get("save", True)),
         "disable_rtcm": bool(data.get("disable_rtcm", True)),
         "disable_ubx": bool(data.get("disable_ubx", True)),
+        "disable_gst": bool(data.get("disable_gst", True)),
     }
 
 

@@ -14,6 +14,7 @@ def main():
     parser.add_argument("--delay", type=float, default=0.12, help="delay between commands")
     parser.add_argument("--no-save", action="store_true", help="do not save config to receiver flash")
     parser.add_argument("--disable-ubx", action="store_true", help="also send UBX commands to disable NAV-PVT binary output")
+    parser.add_argument("--disable-gst", action="store_true", help="disable NMEA GST output")
     parser.add_argument("--ubx-nmea", action="store_true", help="use UBX CFG-MSG commands to enable NMEA and disable UBX binary")
     parser.add_argument("--verify-seconds", type=float, default=3.0, help="read-back time after configuration")
     args = parser.parse_args()
@@ -32,8 +33,10 @@ def main():
             configurator.send_bytes(port, "UBX set output rate 5Hz", commands.cfg_rate_5hz(), args.delay)
 
             for name, msg_class, msg_id in commands.UBX_NMEA_MESSAGES:
-                configurator.send_bytes(port, f"UBX enable {name} all ports",
-                                        commands.cfg_msg_all_ports(msg_class, msg_id, 1), args.delay)
+                rate = 0 if args.disable_gst and (msg_class, msg_id) == (0xF0, 0x07) else 1
+                action = "disable" if rate == 0 else "enable"
+                configurator.send_bytes(port, f"UBX {action} {name} all ports",
+                                        commands.cfg_msg_all_ports(msg_class, msg_id, rate), args.delay)
 
             for name, msg_class, msg_id in commands.UBX_BINARY_MESSAGES:
                 configurator.send_bytes(port, f"UBX disable {name} all ports",
@@ -41,7 +44,12 @@ def main():
 
         else:
             for name, hex_text in commands.COMMANDS:
+                if args.disable_gst and name == "enable NMEA GST":
+                    continue
                 configurator.send_command(port, name, hex_text, args.delay)
+
+            if args.disable_gst:
+                configurator.send_command(port, *commands.DISABLE_NMEA_GST, delay=args.delay)
 
         if args.disable_ubx:
             configurator.send_command(port, *commands.DISABLE_UBX_NAV_PVT_CURRENT_PORT, delay=args.delay)

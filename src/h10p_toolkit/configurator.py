@@ -33,6 +33,7 @@ def send_flash_sequence(device, opts):
         save: 是否保存配置
         disable_rtcm: 是否关闭 RTCM 输出
         disable_ubx: 是否关闭 UBX NAV-PVT 输出
+        disable_gst: 是否关闭 NMEA GST 输出
     """
     import contextlib
 
@@ -47,7 +48,12 @@ def send_flash_sequence(device, opts):
                         continue
                     if not opts["disable_ubx"] and name.startswith("disable UBX"):
                         continue
+                    if opts.get("disable_gst", False) and name == "enable NMEA GST":
+                        continue
                     send_command(port, name, hex_text, 0.12)
+
+                if opts.get("disable_gst", False):
+                    send_command(port, *commands.DISABLE_NMEA_GST, delay=0.12)
 
                 if opts["save"]:
                     send_command(port, *commands.SAVE_CONFIG, delay=0.12)
